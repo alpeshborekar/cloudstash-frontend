@@ -32,10 +32,10 @@ export const useUploadActivity = () => {
     const token = localStorage.getItem('cloudstash_token');
     if (!token) return;
 
-    const socket = io('http://localhost:3000', {
-      auth: { token },
-      transports: ['websocket', 'polling'],
-    });
+   const socket = io(import.meta.env.VITE_API_URL, {
+  auth: { token },
+  transports: ['websocket', 'polling'],
+});
 
     socketRef.current = socket;
 

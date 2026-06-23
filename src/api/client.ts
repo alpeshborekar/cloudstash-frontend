@@ -1,10 +1,9 @@
 import axios from 'axios';
 
 const client = axios.create({
-  baseURL: 'http://localhost:3000',
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
-// Request interceptor to attach Bearer token
 client.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('cloudstash_token');
@@ -18,7 +17,6 @@ client.interceptors.request.use(
   }
 );
 
-// Response interceptor to handle 401 Unauthorized errors
 client.interceptors.response.use(
   (response) => response,
   (error) => {
